@@ -1,9 +1,13 @@
-cmake_minimum_required(VERSION 3.18 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.24 FATAL_ERROR)
 if (APPLE)
     project(sapien LANGUAGES C CXX)
 else()
     project(sapien LANGUAGES C CXX CUDA)
 endif()
+
+#####
+set(CMAKE_CUDA_COMPILER /usr/bin/clang++)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 if(MSVC)
     set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreaded)
@@ -209,3 +213,8 @@ if (${SAPIEN_BUILD_TEST})
     add_executable(manual_test EXCLUDE_FROM_ALL "manualtest/main.cpp")
     target_link_libraries(manual_test sapien physx5)
 endif()
+
+add_executable(list_devices
+    "test/list_devices.cpp"
+)
+
